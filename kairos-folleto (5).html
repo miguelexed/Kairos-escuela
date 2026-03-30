@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KAIRÓS — Escuela de Formación Integral</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Outfit:wght@300;400;500;600&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+:root {
+  --deep: #0c1a0e;
+  --forest: #1a3320;
+  --sage: #2d5a3d;
+  --moss: #4a7c59;
+  --leaf: #7ab893;
+  --mint: #b8ddc8;
+  --cream: #faf6ee;
+  --warm: #f2ead8;
+  --gold: #c9922a;
+  --gold-light: #e8b84b;
+  --rust: #8b4513;
+  --text: #1a1208;
+  --muted: #6b6050;
+  --border: rgba(42, 90, 61, 0.2);
+}
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+/* ══ COVER ══ */
+.cover {
+  height: 100vh;
+  min-height: 700px;
+  background: var(--deep);
+  display: grid;
+  grid-template-rows: 1fr auto;
+  position: relative;
+  overflow: hidden;
+}
+
+.cover-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 30% 40%, #1e3d28 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 80% 70%, #0a1f0c 0%, transparent 50%),
+    radial-gradient(ellipse 30% 50% at 60% 10%, #2a4a1a 0%, transparent 40%);
+}
+
+/* Organic leaf shapes */
+.cover-shape {
+  position: absolute;
+  border-radius: 60% 40% 70% 30% / 40% 60% 30% 70%;
+  opacity: 0.06;
+}
+.cover-shape.s1 {
+  width: 500px; height: 500px;
+  background: var(--leaf);
+  top: -100px; right: -100px;
+  animation: morphFloat 12s ease-in-out infinite;
+}
+.cover-shape.s2 {
+  width: 300px; height: 400px;
+  background: var(--gold);
+  bottom: 50px; left: -80px;
+  animation: morphFloat 16s ease-in-out infinite reverse;
+  border-radius: 40% 60% 30% 70% / 60% 40% 70% 30%;
+}
+.cover-shape.s3 {
+  width: 200px; height: 200px;
+  background: var(--mint);
+  top: 40%; right: 15%;
+  animation: morphFloat 9s ease-in-out infinite 3s;
+}
+
+.cover-lines {
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 79px,
+    rgba(255,255,255,0.015) 80px
+  );
+}
+
+.cover-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 8%;
+  padding-top: 10vh;
+}
+
+.cover-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 3rem;
+  opacity: 0;
+  animation: slideRight 0.8s ease 0.3s forwards;
+}
+.cover-eyebrow::before {
+  content: '';
+  width: 40px;
+  height: 1px;
+  background: var(--gold);
+}
+.cover-eyebrow span {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
+  color: var(--gold-light);
+  text-transform: uppercase;
+}
+
+.cover-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(5rem, 18vw, 13rem);
+  font-weight: 900;
+  line-height: 0.85;
+  color: #fff;
+  letter-spacing: -0.02em;
+  opacity: 0;
+  animation: slideRight 1s ease 0.5s forwards;
+}
+.cover-logo .accent {
+  color: var(--gold-light);
+  font-style: italic;
+}
+
+.cover-tagline {
+  margin-top: 2rem;
+  font-size: clamp(0.9rem, 2vw, 1.15rem);
+  font-weight: 300;
+  color: rgba(255,255,255,0.55);
+  max-width: 480px;
+  line-height: 1.7;
+  opacity: 0;
+  animation: slideRight 1s ease 0.8s forwards;
+}
+
+.cover-verse {
+  margin-top: 2.5rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  opacity: 0;
+  animation: slideRight 1s ease 1s forwards;
+}
+.cover-verse::before {
+  content: '✝';
+  color: var(--gold);
+  font-size: 0.8rem;
+}
+.cover-verse p {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.35);
+}
+
+.cover-bottom {
+  position: relative;
+  z-index: 2;
+  padding: 2rem 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  border-top: 1px solid rgba(255,255,255,0.07);
+  opacity: 0;
+  animation: fadeIn 1s ease 1.3s forwards;
+}
+.cover-stats {
+  display: flex;
+  gap: 3rem;
+}
+.cover-stat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--gold-light);
+  display: block;
+  line-height: 1;
+}
+.cover-stat-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.15em;
+  color: rgba(255,255,255,0.3);
+  text-transform: uppercase;
+  display: block;
+  margin-top: 0.3rem;
+}
+.cover-location {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  color: rgba(255,255,255,0.25);
+  text-transform: uppercase;
+  text-align: right;
+}
+
+/* ══ INTRO STRIP ══ */
+.intro-strip {
+  background: var(--gold);
+  padding: 2rem 8%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3rem;
+  flex-wrap: wrap;
+}
+.strip-item {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+.strip-icon { font-size: 1.1rem; }
+.strip-text {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--deep);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.strip-sep {
+  width: 1px;
+  height: 20px;
+  background: rgba(0,0,0,0.2);
+}
+
+/* ══ SECTIONS BASE ══ */
+.section {
+  padding: 7rem 8%;
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+.section.visible { opacity: 1; transform: translateY(0); }
+
+.label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.3em;
+  color: var(--sage);
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+.label::after {
+  content: '';
+  flex: 0 0 30px;
+  height: 1px;
+  background: var(--sage);
+}
+
+h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.2rem, 5vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--deep);
+  margin-bottom: 1.5rem;
+}
+h2 em { color: var(--sage); font-style: italic; }
+
+p.lead {
+  font-size: 1.1rem;
+  font-weight: 400;
+  color: var(--muted);
+  line-height: 1.85;
+  max-width: 620px;
+  margin-bottom: 1.5rem;
+}
+p.body {
+  font-size: 0.95rem;
+  font-weight: 300;
+  color: #4a3f30;
+  line-height: 1.9;
+  max-width: 680px;
+  margin-bottom: 1.2rem;
+}
+
+/* ══ ABOUT / SPLIT ══ */
+.about {
+  background: var(--warm);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  min-height: 600px;
+}
+.about-left {
+  padding: 7rem 6% 7rem 8%;
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.about-right {
+  padding: 7rem 8% 7rem 6%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2.5rem;
+}
+.about-quote {
+  border-left: 3px solid var(--gold);
+  padding: 1.5rem 1.8rem;
+  background: rgba(201, 146, 42, 0.06);
+}
+.about-quote p {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.25rem;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--deep);
+  line-height: 1.6;
+}
+.about-quote cite {
+  display: block;
+  margin-top: 0.8rem;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  color: var(--muted);
+  text-transform: uppercase;
+  font-style: normal;
+}
+.about-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+.badge {
+  background: var(--deep);
+  color: var(--mint);
+  font-family: 'DM Mono', monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.12em;
+  padding: 0.4rem 0.9rem;
+  text-transform: uppercase;
+  border-radius: 2px;
+}
+
+/* ══ PILLARS ══ */
+.pillars-section { background: var(--cream); }
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5px;
+  background: var(--border);
+  border: 1.5px solid var(--border);
+  margin-top: 3.5rem;
+}
+.pillar-card {
+  background: var(--cream);
+  padding: 2.5rem 2rem;
+  position: relative;
+  overflow: hidden;
+  cursor: default;
+  transition: background 0.4s ease;
+}
+.pillar-card::before {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s ease;
+}
+.pillar-card:hover { background: #f0ede4; }
+.pillar-card:hover::before { transform: scaleX(1); }
+
+.pillar-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 3.5rem;
+  font-weight: 900;
+  color: rgba(42, 90, 61, 0.08);
+  position: absolute;
+  top: 1rem; right: 1.5rem;
+  line-height: 1;
+  pointer-events: none;
+}
+.pillar-icon-wrap {
+  width: 48px; height: 48px;
+  background: var(--forest);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  margin-bottom: 1.2rem;
+  border-radius: 2px;
+}
+.pillar-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--deep);
+  margin-bottom: 0.7rem;
+}
+.pillar-body {
+  font-size: 0.85rem;
+  font-weight: 300;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+/* ══ DAY IN LIFE ══ */
+.day-section {
+  background: var(--deep);
+  color: white;
+}
+.day-section .label { color: var(--gold-light); }
+.day-section .label::after { background: var(--gold); }
+.day-section h2 { color: var(--cream); }
+.day-section h2 em { color: var(--gold-light); }
+.day-section p.lead { color: rgba(255,255,255,0.5); max-width: 540px; }
+
+.timeline {
+  margin-top: 4rem;
+  display: grid;
+  grid-template-columns: 120px 2px 1fr;
+  gap: 0 0;
+  position: relative;
+}
+.tl-time {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  color: var(--gold-light);
+  padding: 0 1.5rem 3rem 0;
+  text-align: right;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding-top: 3px;
+}
+.tl-line {
+  width: 2px;
+  background: rgba(255,255,255,0.08);
+  position: relative;
+}
+.tl-dot {
+  position: absolute;
+  top: 5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--gold);
+  border: 2px solid var(--deep);
+}
+.tl-content {
+  padding: 0 0 3rem 1.8rem;
+}
+.tl-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: white;
+  margin-bottom: 0.3rem;
+}
+.tl-desc {
+  font-size: 0.82rem;
+  font-weight: 300;
+  color: rgba(255,255,255,0.4);
+  line-height: 1.6;
+}
+.tl-tags {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.6rem;
+  flex-wrap: wrap;
+}
+.tl-tag {
+  background: rgba(201,146,42,0.15);
+  border: 1px solid rgba(201,146,42,0.3);
+  color: var(--gold-light);
+  font-family: 'DM Mono', monospace;
+  font-size: 0.52rem;
+  letter-spacing: 0.12em;
+  padding: 0.2rem 0.6rem;
+  text-transform: uppercase;
+  border-radius: 2px;
+}
+
+/* ══ COCINA ══ */
+.kitchen-section {
+  background: var(--warm);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  min-height: 560px;
+}
+.kitchen-left {
+  background: var(--forest);
+  padding: 6rem 6%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+.kitchen-left::after {
+  content: '🌿';
+  position: absolute;
+  font-size: 15rem;
+  opacity: 0.04;
+  bottom: -2rem;
+  right: -2rem;
+  pointer-events: none;
+}
+.kitchen-left .label { color: var(--gold-light); }
+.kitchen-left .label::after { background: var(--gold); }
+.kitchen-left h2 { color: var(--cream); }
+.kitchen-left h2 em { color: var(--gold-light); }
+.kitchen-left p.lead { color: rgba(255,255,255,0.5); }
+.kitchen-right {
+  padding: 6rem 8% 6rem 6%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2rem;
+}
+.kitchen-feature {
+  display: flex;
+  gap: 1.2rem;
+  align-items: flex-start;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--border);
+}
+.kitchen-feature:last-child { border-bottom: none; padding-bottom: 0; }
+.kf-icon {
+  width: 40px; height: 40px;
+  min-width: 40px;
+  background: var(--forest);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  border-radius: 2px;
+}
+.kf-title {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--deep);
+  margin-bottom: 0.3rem;
+}
+.kf-body {
+  font-size: 0.82rem;
+  font-weight: 300;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+/* ══ EXTRAS ══ */
+.extras-section { background: var(--cream); }
+.extras-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 2rem;
+  margin-top: 3.5rem;
+}
+.extra-card {
+  border: 1px solid var(--border);
+  padding: 2rem 1.8rem;
+  position: relative;
+  background: white;
+  transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+}
+.extra-card:hover {
+  border-color: var(--sage);
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px rgba(26,51,32,0.08);
+}
+.extra-num {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+}
+.extra-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--deep);
+  margin-bottom: 0.6rem;
+}
+.extra-body {
+  font-size: 0.82rem;
+  font-weight: 300;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+/* ══ VALUES ══ */
+.values-section {
+  background: var(--forest);
+  text-align: center;
+  padding: 7rem 8%;
+}
+.values-section .label {
+  justify-content: center;
+  color: var(--gold-light);
+}
+.values-section .label::after { display: none; }
+.values-section h2 { color: var(--cream); text-align: center; }
+.values-section h2 em { color: var(--gold-light); }
+.values-row {
+  display: flex;
+  justify-content: center;
+  gap: 0;
+  margin-top: 4rem;
+  flex-wrap: wrap;
+  border: 1px solid rgba(255,255,255,0.07);
+}
+.value-item {
+  flex: 1;
+  min-width: 160px;
+  padding: 3rem 2rem;
+  border-right: 1px solid rgba(255,255,255,0.07);
+  position: relative;
+  transition: background 0.3s;
+}
+.value-item:last-child { border-right: none; }
+.value-item:hover { background: rgba(255,255,255,0.03); }
+.value-icon { font-size: 2rem; display: block; margin-bottom: 1rem; }
+.value-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--cream);
+  margin-bottom: 0.5rem;
+}
+.value-desc {
+  font-size: 0.75rem;
+  font-weight: 300;
+  color: rgba(255,255,255,0.35);
+  line-height: 1.6;
+}
+
+/* ══ CTA / CLOSING ══ */
+.cta-section {
+  background: var(--cream);
+  padding: 8rem 8%;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.cta-bg-text {
+  position: absolute;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(6rem, 20vw, 16rem);
+  font-weight: 900;
+  color: rgba(26,51,32,0.035);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  pointer-events: none;
+  letter-spacing: 0.1em;
+}
+.cta-content { position: relative; z-index: 1; }
+.cta-content h2 { text-align: center; }
+.cta-content p.lead { margin: 1.5rem auto; text-align: center; max-width: 540px; }
+.cta-btn {
+  display: inline-block;
+  margin-top: 2.5rem;
+  background: var(--deep);
+  color: var(--cream);
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 1.1rem 3rem;
+  text-decoration: none;
+  transition: background 0.3s, transform 0.2s;
+}
+.cta-btn:hover {
+  background: var(--forest);
+  transform: translateY(-2px);
+}
+
+/* ══ FOOTER ══ */
+footer {
+  background: var(--deep);
+  padding: 3rem 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  border-top: 1px solid rgba(255,255,255,0.05);
+}
+.footer-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+  font-weight: 900;
+  color: white;
+  letter-spacing: 0.05em;
+}
+.footer-logo span { color: var(--gold-light); font-style: italic; }
+.footer-copy {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.15em;
+  color: rgba(255,255,255,0.2);
+  text-transform: uppercase;
+  text-align: right;
+}
+
+/* ══ ANIMATIONS ══ */
+@keyframes slideRight {
+  from { opacity: 0; transform: translateX(-30px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes morphFloat {
+  0%, 100% { border-radius: 60% 40% 70% 30% / 40% 60% 30% 70%; transform: translate(0,0) rotate(0deg); }
+  33% { border-radius: 40% 60% 30% 70% / 60% 40% 70% 30%; transform: translate(15px, -20px) rotate(5deg); }
+  66% { border-radius: 70% 30% 50% 50% / 30% 70% 50% 50%; transform: translate(-10px, 10px) rotate(-3deg); }
+}
+
+/* ══ RESPONSIVE ══ */
+@media (max-width: 768px) {
+  .about { grid-template-columns: 1fr; }
+  .about-left { border-right: none; border-bottom: 1px solid var(--border); padding: 4rem 8%; }
+  .about-right { padding: 4rem 8%; }
+  .kitchen-section { grid-template-columns: 1fr; }
+  .kitchen-left { padding: 4rem 8%; }
+  .kitchen-right { padding: 4rem 8%; }
+  .timeline { grid-template-columns: 90px 2px 1fr; }
+  .values-row { flex-direction: column; }
+  .value-item { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.07); }
+  .cover-stats { gap: 1.5rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══ COVER ══ -->
+<section class="cover">
+  <div class="cover-bg"></div>
+  <div class="cover-shape s1"></div>
+  <div class="cover-shape s2"></div>
+  <div class="cover-shape s3"></div>
+  <div class="cover-lines"></div>
+
+  <div class="cover-content">
+    <div class="cover-eyebrow">
+      <span>Escuela de Formación Integral · Tijuana, B.C.</span>
+    </div>
+    <div class="cover-logo">KAI<span class="accent">RÓS</span></div>
+    <p class="cover-tagline">Donde la ciencia, los valores, el cuerpo y el espíritu forman a la persona completa — no solo al alumno.</p>
+    <div class="cover-verse">
+      <p>"En él estaba la vida, y la vida era la luz de los hombres" — Juan 1:4</p>
+    </div>
+  </div>
+
+  <div class="cover-bottom">
+    <div class="cover-stats">
+      <div>
+        <span class="cover-stat-num">12h</span>
+        <span class="cover-stat-label">Jornada diaria</span>
+      </div>
+      <div>
+        <span class="cover-stat-num">7</span>
+        <span class="cover-stat-label">Pilares formativos</span>
+      </div>
+      <div>
+        <span class="cover-stat-num">0</span>
+        <span class="cover-stat-label">Tienditas</span>
+      </div>
+      <div>
+        <span class="cover-stat-num">∞</span>
+        <span class="cover-stat-label">Potencial</span>
+      </div>
+    </div>
+    <div class="cover-location">
+      Tijuana · Baja California<br>México
+    </div>
+  </div>
+</section>
+
+<!-- ══ STRIP ══ -->
+<div class="intro-strip">
+  <div class="strip-item"><span class="strip-icon">⚗️</span><span class="strip-text">STEAM</span></div>
+  <div class="strip-sep"></div>
+  <div class="strip-item"><span class="strip-icon">🥦</span><span class="strip-text">Nutrición Real</span></div>
+  <div class="strip-sep"></div>
+  <div class="strip-item"><span class="strip-icon">✝️</span><span class="strip-text">Valores Cristianos</span></div>
+  <div class="strip-sep"></div>
+  <div class="strip-item"><span class="strip-icon">🏃</span><span class="strip-text">Deporte Diario</span></div>
+  <div class="strip-sep"></div>
+  <div class="strip-item"><span class="strip-icon">🎨</span><span class="strip-text">Arte</span></div>
+  <div class="strip-sep"></div>
+  <div class="strip-item"><span class="strip-icon">🌱</span><span class="strip-text">Huerto Escolar</span></div>
+</div>
+
+<!-- ══ ABOUT ══ -->
+<div class="about section">
+  <div class="about-left">
+    <div class="label">Nuestra Misión</div>
+    <h2>Una escuela que forma personas, <em>no expedientes.</em></h2>
+    <p class="lead">KAIRÓS nació como respuesta deliberada a lo que el sistema ha normalizado: niños mal alimentados, sin valores sólidos, con un currículo que los prepara para un mundo que ya no existe.</p>
+    <p class="body">Aquí el día escolar dura 12 horas — no para ocupar el tiempo, sino porque la formación integral requiere tiempo real. En KAIRÓS tomamos en serio lo que prometemos.</p>
+    <div class="about-badges">
+      <span class="badge">7:00 AM – 7:00 PM</span>
+      <span class="badge">Preescolar – Preparatoria</span>
+      <span class="badge">Bilingüe</span>
+      <span class="badge">Grupos pequeños</span>
+    </div>
+  </div>
+  <div class="about-right">
+    <div class="about-quote">
+      <p>"El nombre KAIRÓS viene del griego bíblico: no el tiempo que pasa, sino el momento que transforma."</p>
+      <cite>Principio fundacional</cite>
+    </div>
+    <p class="body">La palabra <em>kairós</em> aparece en el Nuevo Testamento para describir el instante decisivo — el momento oportuno donde algo cambia para siempre. Eso es lo que esta escuela quiere ser en la vida de cada niño que pasa por sus puertas.</p>
+    <p class="body">No hay exámenes memorizables. No hay tiendita con comida chatarra. No hay timbres que interrumpan el pensamiento. Hay proyectos reales, comida de verdad, y maestros que conocen a cada niño por su nombre.</p>
+  </div>
+</div>
+
+<!-- ══ PILLARS ══ -->
+<section class="section pillars-section">
+  <div class="label">Los 7 Pilares</div>
+  <h2>Todo lo que tu hijo <em>merece aprender</em></h2>
+  <p class="lead">Los siete ejes formativos de KAIRÓS no son materias aisladas. Se entrelazan a lo largo del día, reforzándose mutuamente.</p>
+
+  <div class="pillars-grid">
+    <div class="pillar-card">
+      <span class="pillar-num">01</span>
+      <div class="pillar-icon-wrap">⚗️</div>
+      <div class="pillar-title">STEAM</div>
+      <p class="pillar-body">Ciencia, tecnología, ingeniería, arte y matemáticas integrados en proyectos reales. Los niños construyen, programan, experimentan y crean — sin memorización sin contexto.</p>
+    </div>
+    <div class="pillar-card">
+      <span class="pillar-num">02</span>
+      <div class="pillar-icon-wrap">🥦</div>
+      <div class="pillar-title">Nutrición</div>
+      <p class="pillar-body">Los niños aprenden qué comen, por qué importa, y las consecuencias reales de una mala alimentación. Educación nutricional desde preescolar, práctica y sin dogmatismo.</p>
+    </div>
+    <div class="pillar-card">
+      <span class="pillar-num">03</span>
+      <div class="pillar-icon-wrap">✝️</div>
+      <div class="pillar-title">Valores Cristianos</div>
+      <p class="pillar-body">Fe viva, no decorativa. Ética, servicio al prójimo, gratitud y propósito como brújula moral permanente. Los valores se viven, no se memorizan.</p>
+    </div>
+    <div class="pillar-card">
+      <span class="pillar-num">04</span>
+      <div class="pillar-icon-wrap">🏃</div>
+      <div class="pillar-title">Deporte & Cuerpo</div>
+      <p class="pillar-body">Movimiento diario estructurado. Disciplina deportiva, trabajo en equipo y conocimiento del propio cuerpo. No solo recreo — formación física con propósito.</p>
+    </div>
+    <div class="pillar-card">
+      <span class="pillar-num">05</span>
+      <div class="pillar-icon-wrap">🎨</div>
+      <div class="pillar-title">Arte</div>
+      <p class="pillar-body">Música, pintura, teatro y diseño como lenguajes legítimos. No como materia extra — como núcleo del desarrollo humano y la expresión creativa.</p>
+    </div>
+    <div class="pillar-card">
+      <span class="pillar-num">06</span>
+      <div class="pillar-icon-wrap">🤝</div>
+      <div class="pillar-title">Vida Social</div>
+      <p class="pillar-body">Cocinar en equipo, resolver conflictos, comunicar y cooperar. Las habilidades de convivencia que la academia ignora y que definen el éxito en la vida real.</p>
+    </div>
+    <div class="pillar-card">
+      <span class="pillar-num">07</span>
+      <div class="pillar-icon-wrap">🔭</div>
+      <div class="pillar-title">Pensamiento Crítico</div>
+      <p class="pillar-body">Cuestionar, investigar, argumentar y equivocarse bien. La capacidad de razonar es el activo más duradero que un ser humano puede desarrollar.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ DAY IN LIFE ══ -->
+<section class="section day-section">
+  <div class="label">Un Día en KAIRÓS</div>
+  <h2>Del amanecer a la <em>tarde noche.</em></h2>
+  <p class="lead">El horario no tiene timbres que fragmenten el pensamiento. Hay bloques intencionales con transiciones suaves. El día tiene ritmo, no carrera.</p>
+
+  <div class="timeline">
+
+    <div class="tl-time">07:00 – 07:30</div>
+    <div class="tl-line"><div class="tl-dot"></div></div>
+    <div class="tl-content">
+      <div class="tl-title">Bienvenida & Desayuno</div>
+      <div class="tl-desc">Comida caliente preparada por el equipo de chefs. El día empieza nutrido, no con prisa.</div>
+      <div class="tl-tags"><span class="tl-tag">Nutrición</span></div>
+    </div>
+
+    <div class="tl-time">07:30 – 08:00</div>
+    <div class="tl-line"><div class="tl-dot"></div></div>
+    <div class="tl-content">
+      <div class="tl-title">Círculo Matutino</div>
+      <div class="tl-desc">Reflexión grupal, lectura bíblica breve, gratitud e intención del día. El tono lo pone la comunidad.</div>
+      <div class="tl-tags"><span class="tl-tag">Valores</span><span class="tl-tag">Comunidad</span></div>
+    </div>
+
+    <div class="tl-time">08:00 – 10:30</div>
+    <div class="tl-line"><div class="tl-dot"></div></div>
+    <div class="tl-content">
+      <div class="tl-title">Bloque STEAM</div>
+      <div class="tl-desc">Proyectos por investigación. Ciencias, matemáticas, tecnología aplicada. El laboratorio maker entra en acción.</div>
+      <div class="tl-tags"><span class="tl-tag">STEAM</span><span class="tl-tag">Maker Lab</span></div>
+    </div>
+
+    <div class="tl-time">10:30 – 11:00</div>
+    <div class="tl-line"><div class="tl-dot"></div></div>
+    <div class="tl-content">
+      <div class="tl-title">Movimiento Activo</div>
+      <div class="tl-desc">Deporte, yoga o juego estructurado al aire libre. El cuerpo recarga para seguir pensando.</div>
+      <div class="tl-tags"><span class="tl-tag">Deporte</span><span class="tl-tag">Cuerpo</span></div>
+    </div>
+
+    <div class="tl-time">11:00 – 12:30</div>
+    <div class="tl-line"><div class="tl-dot"></div></div>
+    <div class="tl-content">
+      <div class="tl-title">Humanidades & Pensamiento</div>
+      <div class="tl-desc">Literatura, historia, filosofía básica, escritura y debate. La mente aprende a construir argumentos.</div>
+      <div class="tl-tags"><span class="tl-tag">Crítico</span><span class="tl-tag">Lenguaje</span></div>
+    </div>
+
+    <div class="tl-time">12:30 – 13:30</div>
+    <div class="tl-line"><div class="tl-dot"></div></div>
+    <div class="tl-content">
+      <div class="tl-title">Comida Colectiva</div>
+      <div class="tl-desc">Almuerzo nutritivo con los chefs. Conversación de mesa, gratitud. Comer juntos es un acto formativo.</div>
+      <div class="tl-tags"><span class="tl-tag">Nutrición</span><span class="tl-tag">Social</span></div>
+    </div>
+
+    <div class="tl-time">13:30 – 15:00</div>
+    <div class="tl-line"><div class="tl-dot"></div></div>
+    <div class="tl-content">
+      <div class="tl-title">Taller Creativo</div>
+      <div class="tl-desc">Arte, música, diseño o teatro en rotación semanal. La expresión no es un extra — es el núcleo.</div>
+      <div class="tl-tags"><span class="tl-tag">Arte</span><span class="tl-tag">Expresión</span></div>
+    </div>
+
+    <div class="tl-time">15:00 – 16:30</div>
+    <div class="tl-line"><div class="tl-dot"></div></div>
+    <div class="tl-content">
+      <div class="tl-title">Taller Colaborativo</div>
+      <div class="tl-desc">Cocinar en equipo, proyectos comunitarios, huerto escolar. Aprender haciendo con otros.</div>
+      <div class="tl-tags"><span class="tl-tag">Social</span><span class="tl-tag">Huerto</span><span class="tl-tag">Cocina</span></div>
+    </div>
+
+    <div class="tl-time">16:30 – 17:00</div>
+    <div class="tl-line"><div class="tl-dot"></div></div>
+    <div class="tl-content">
+      <div class="tl-title">Refrigerio & Tiempo Libre</div>
+      <div class="tl-desc">Merienda saludable, lectura personal, juego libre. El descanso también es parte del plan.</div>
+      <div class="tl-tags"><span class="tl-tag">Nutrición</span></div>
+    </div>
+
+    <div class="tl-time">17:00 – 18:30</div>
+    <div class="tl-line"><div class="tl-dot"></div></div>
+    <div class="tl-content">
+      <div class="tl-title">Proyecto Personal & Tutoría</div>
+      <div class="tl-desc">Cada niño desarrolla algo propio con guía de su maestro tutor. Autonomía con acompañamiento.</div>
+      <div class="tl-tags"><span class="tl-tag">STEAM</span><span class="tl-tag">Portafolio</span></div>
+    </div>
+
+    <div class="tl-time">18:30 – 19:00</div>
+    <div class="tl-line"><div class="tl-dot"></div></div>
+    <div class="tl-content">
+      <div class="tl-title">Cierre del Día</div>
+      <div class="tl-desc">Reflexión grupal, oración, lo mejor del día compartido. El niño llega a casa completo, no solo cansado.</div>
+      <div class="tl-tags"><span class="tl-tag">Valores</span><span class="tl-tag">Comunidad</span></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ COCINA ══ -->
+<div class="kitchen-section section">
+  <div class="kitchen-left">
+    <div class="label">La Cocina</div>
+    <h2>No hay tiendita.<br><em>Hay una cocina real.</em></h2>
+    <p class="lead">La decisión de eliminar la tienda escolar y reemplazarla por cocina profesional no es un lujo — es una declaración de principios.</p>
+  </div>
+  <div class="kitchen-right">
+    <div class="kitchen-feature">
+      <div class="kf-icon">👨‍🍳</div>
+      <div>
+        <div class="kf-title">Chefs profesionales</div>
+        <div class="kf-body">Un equipo de cocineros prepara desayuno, almuerzo y merienda diariamente. Menús diseñados con nutriólogo, frescos y de temporada.</div>
+      </div>
+    </div>
+    <div class="kitchen-feature">
+      <div class="kf-icon">🌽</div>
+      <div>
+        <div class="kf-title">Ingredientes locales</div>
+        <div class="kf-body">Se prioriza lo fresco y local. Sin frituras empaquetadas, sin refrescos, sin azúcar refinada como pilar del día.</div>
+      </div>
+    </div>
+    <div class="kitchen-feature">
+      <div class="kf-icon">👩‍🍳</div>
+      <div>
+        <div class="kf-title">Los niños también cocinan</div>
+        <div class="kf-body">En talleres semanales, los alumnos preparan pan, ensaladas, aprenden de dónde vienen los ingredientes y qué hace el azúcar en su cuerpo.</div>
+      </div>
+    </div>
+    <div class="kitchen-feature">
+      <div class="kf-icon">🌱</div>
+      <div>
+        <div class="kf-title">Huerto escolar</div>
+        <div class="kf-body">Lo que el niño siembra, lo cocina. Lo que cocina, lo entiende. El huerto conecta biología, nutrición y responsabilidad de forma que ningún libro puede.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ EXTRAS ══ -->
+<section class="section extras-section">
+  <div class="label">Diferenciales</div>
+  <h2>Lo que ninguna otra escuela <em>tiene a la vez</em></h2>
+  <p class="lead">Elementos adicionales que hacen de KAIRÓS un modelo educativo único en la región.</p>
+
+  <div class="extras-grid">
+    <div class="extra-card">
+      <div class="extra-num">Diferencial 01</div>
+      <div class="extra-title">Portafolio Vital</div>
+      <div class="extra-body">Sin exámenes memorizables. Cada niño construye un portafolio anual: proyectos, reflexiones, arte. Los padres ven crecimiento real, no un número abstracto.</div>
+    </div>
+    <div class="extra-card">
+      <div class="extra-num">Diferencial 02</div>
+      <div class="extra-title">Inglés desde el Primer Día</div>
+      <div class="extra-body">Inmersión parcial en inglés desde preescolar, integrado como segundo idioma en ciertos bloques. En Tijuana, ser bilingüe desde los 4 años no es opcional.</div>
+    </div>
+    <div class="extra-card">
+      <div class="extra-num">Diferencial 03</div>
+      <div class="extra-title">Maker Lab</div>
+      <div class="extra-body">Impresora 3D, kits de electrónica, herramientas básicas. Los niños construyen cosas físicas con sus manos. El pensamiento de ingeniero se forma tocando y fallando.</div>
+    </div>
+    <div class="extra-card">
+      <div class="extra-num">Diferencial 04</div>
+      <div class="extra-title">Mentoría Comunitaria</div>
+      <div class="extra-body">Ingenieros, médicos, artesanos y emprendedores entran al aula a trabajar con los niños en algo real. El contacto con adultos apasionados es formativo de formas únicas.</div>
+    </div>
+    <div class="extra-card">
+      <div class="extra-num">Diferencial 05</div>
+      <div class="extra-title">Inteligencia Emocional</div>
+      <div class="extra-body">Los niños aprenden a nombrar lo que sienten, escuchar activamente y resolver conflictos con palabras. Una habilidad fundamental que la escuela tradicional ignora.</div>
+    </div>
+    <div class="extra-card">
+      <div class="extra-num">Diferencial 06</div>
+      <div class="extra-title">Servicio Comunitario</div>
+      <div class="extra-body">Mensualmente, actividades de servicio fuera de la escuela. Los valores cristianos son creíbles cuando se viven en el mundo real, no cuando se memorizan en un salón.</div>
+    </div>
+    <div class="extra-card">
+      <div class="extra-num">Diferencial 07</div>
+      <div class="extra-title">Silencio & Contemplación</div>
+      <div class="extra-body">Tiempo diario de quietud: meditación, lectura tranquila o simplemente silencio. En un mundo de hiperstimulación, enseñar al niño a estar en paz consigo mismo es un regalo.</div>
+    </div>
+    <div class="extra-card">
+      <div class="extra-num">Diferencial 08</div>
+      <div class="extra-title">Sin Timbres</div>
+      <div class="extra-body">Los bloques tienen transiciones suaves, no interrupciones mecánicas. El pensamiento profundo necesita tiempo continuo, no fragmentos de 50 minutos.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ VALUES ══ -->
+<section class="section values-section">
+  <div class="label">Nuestros Cimientos</div>
+  <h2>Formamos la <em>persona completa</em></h2>
+  <div class="values-row">
+    <div class="value-item">
+      <span class="value-icon">✝️</span>
+      <div class="value-name">Fe</div>
+      <div class="value-desc">Propósito, gratitud y brújula moral para toda la vida</div>
+    </div>
+    <div class="value-item">
+      <span class="value-icon">🧠</span>
+      <div class="value-name">Razón</div>
+      <div class="value-desc">Pensar bien, cuestionar, construir argumentos sólidos</div>
+    </div>
+    <div class="value-item">
+      <span class="value-icon">💪</span>
+      <div class="value-name">Cuerpo</div>
+      <div class="value-desc">Salud, movimiento y relación sana con la alimentación</div>
+    </div>
+    <div class="value-item">
+      <span class="value-icon">🤝</span>
+      <div class="value-name">Comunidad</div>
+      <div class="value-desc">Vivir con otros, servir, colaborar y construir juntos</div>
+    </div>
+    <div class="value-item">
+      <span class="value-icon">🌱</span>
+      <div class="value-name">Carácter</div>
+      <div class="value-desc">Disciplina, resiliencia, honestidad y responsabilidad</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CTA ══ -->
+<section class="cta-section section">
+  <div class="cta-bg-text">KAIRÓS</div>
+  <div class="cta-content">
+    <div class="label" style="justify-content:center;">El Momento Justo</div>
+    <h2>El cambio<br><em>empieza aquí.</em></h2>
+    <p class="lead">KAIRÓS no es una utopía. Es una decisión. Cada elemento de este modelo existe y funciona en algún lugar del mundo. Lo que hacemos es reunirlos bajo un mismo techo — en Tijuana, donde más falta hacen.</p>
+    <a class="cta-btn" href="#">Conocer más sobre KAIRÓS</a>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="footer-logo">KAI<span>RÓS</span></div>
+  <div class="footer-copy">
+    Escuela de Formación Integral<br>
+    Tijuana, Baja California · México
+  </div>
+</footer>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.08 });
+document.querySelectorAll('.section').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
